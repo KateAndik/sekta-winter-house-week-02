@@ -1,0 +1,1 @@
+window.weekBricks={"total":840};
