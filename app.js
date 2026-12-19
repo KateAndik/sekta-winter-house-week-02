@@ -7,7 +7,7 @@ const groups = data.collections;
 const weekOne = 'https://sektaschool.ru/files/softpower_2026/winter/index.html';
 const house='assets/facade.png',plan='assets/upper.png',features=window.weekExtras;
 const rooms={
-  balcony:{name:'Балкон',photo:'balcony',x:13,y:41,points:[['talks','Разговоры',42,51],['gossip','Пятничные сплетни',57,64],['finds','Бесплатные дни отменены',83,70],['pets','По следам лап',20,76],['press','Свежая пресса',69,36]]},
+  balcony:{name:'Балкон',photo:'balcony',x:13,y:41,points:[['talks','Разговоры',42,51],['gossip','Пятничные сплетни',57,64],['finds','Бесплатные дни отменены',83,70],['pets','По следам лап',20,76],['press','Свежая пресса',69,36],['anonymous','Анонимка',46.5,35]]},
   loft:{name:'Студия',photo:'loft',x:31,y:25,points:[['workouts','Наши тренировки',50,53],['run','Беги, Егор!',16,62]]},
   tea:{name:'Чайная',photo:'salon',x:31,y:55,points:[['table','За общим столом',49,62],['recipes','Из блокнота чата',80,70],['coffee','Кофе с корицей',16,33]]},
   stage:{name:'Сцена',photo:'first',x:62,y:44,points:[['dances','Все танцы',50,94],['radio','Радио Тася',87,89]]},
@@ -384,6 +384,23 @@ function album(id,params){
 
   listing(body,items,id,params);
 }
+function anonymousLetter(){
+  const post=features.anonymous;
+  const page=ns('section','postbox');
+  const nav=ns('nav','album-bar');
+  nav.append(back('balcony'),ns('span','room-name','Балкон'));
+  const panel=ns('article','postbox-letter');
+  const card=ns('div','postbox-picture');
+  card.append(image('assets/anon-mail.jpg','Есть что сказать? Можно без подписи. Заснеженный почтовый ящик с лаймовым конвертом.'));
+  const note=ns('div','postbox-body');
+  const action=external('Отправить анонимку',post.url,'primary forward');
+  action.setAttribute('aria-label','Отправить анонимку — откроется Яндекс Форма в новой вкладке');
+  note.append(ns('p','postbox-sender','Вестник #Sekta'),head('Анонимка для чата или команды'),ns('p','postbox-lead',post.title));
+  for (const text of post.text)note.append(ns('p','postbox-paragraph',text));
+  note.append(action);
+  panel.append(card,note);
+  page.append(nav,panel);root.append(page);
+}
 function render(){
   const old=lastRoute;lastRoute=location.hash;
   cleanup();cleanup=()=>{};silentMedia(root);closeViewer();root.replaceChildren();
@@ -392,6 +409,7 @@ function render(){
   if(id==='bricks')brickScreen();
   else if(id==='home')facade();
   else if(id==='floor')map();
+  else if(id==='anonymous')anonymousLetter();
   else if(Object.hasOwn(rooms,id))room(id);
   else if(Object.hasOwn(albums,id))album(id,new URLSearchParams(query));
   else intro();

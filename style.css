@@ -356,3 +356,53 @@ button.book-back{cursor:pointer;background:transparent;border:0;color:var(--ink)
  .parking{--spark-size:31px}
  .parking::before,.parking::after{top:40%}
 }
+/* Балкон · письмо Вестника */
+.room-balcony a[href="#anonymous"]{gap:.42em}
+.room-balcony a[href="#anonymous"]:after{
+  order:-1;content:"";width:1em;height:.7em;border-radius:2px;box-shadow:0 1px 3px #16283b50;
+  background:linear-gradient(145deg,transparent 46%,#47532b 47% 54%,transparent 55%) right top/52% 72% no-repeat,
+             linear-gradient(35deg,transparent 46%,#47532b 47% 54%,transparent 55%) left top/52% 72% no-repeat,var(--lime);
+  transform:rotate(-9deg)
+}
+.room-balcony a[href="#anonymous"]:is(:hover,:focus-visible):after{transform:rotate(0deg) translateY(-2px);outline:1px solid #485e37}
+.postbox{
+  min-height:100vh;min-height:100svh;isolation:isolate;position:relative;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  padding:clamp(74px,10svh,116px) var(--pad) clamp(36px,7svh,96px);
+  background:#243858;
+}
+.postbox:before{content:'';position:fixed;inset:0;z-index:-1;
+  background:linear-gradient(145deg,#13264788,#25144188 80%),url('assets/balcony.webp') center/cover}
+.postbox .album-bar{position:absolute;top:max(14px,env(safe-area-inset-top));left:var(--pad);color:white;text-shadow:0 1px 4px #142441}
+.postbox .back:focus-visible{outline-color:white}
+.postbox-letter{display:grid;grid-template-columns:42% 1fr;align-items:center;width:min(1140px,100%);color:var(--ink)}
+.postbox-picture{position:relative;z-index:1;transform:rotate(-4deg);margin:0 -7% 0 0;background:var(--paper);padding:clamp(8px,1vw,14px);box-shadow:0 14px 36px #0f193a55,0 1px 3px #102f4922}
+.postbox-picture img{width:100%;aspect-ratio:1}
+.postbox-picture:after{content:'';position:absolute;right:-6%;top:-6%;width:18%;aspect-ratio:1;background:url('assets/chrome-heart.webp') center/contain no-repeat;transform:rotate(16deg);filter:drop-shadow(0 6px 5px #18264a38)}
+.postbox-body{position:relative;background:var(--paper);padding:clamp(28px,3vw,48px) clamp(28px,3.8vw,60px) clamp(28px,3vw,48px) clamp(56px,6.6vw,90px);box-shadow:0 18px 60px #10152942;border-radius:4px;
+  font-size:clamp(16px,1.15vw,18px);line-height:1.47;overflow-wrap:anywhere}
+.postbox-body:before{content:'';position:absolute;top:0;bottom:0;right:0;width:7px;background:repeating-linear-gradient(150deg,#9281da 0 12px,transparent 12px 19px,#abc8ee 19px 31px,transparent 31px 38px)}
+.postbox-sender{font-size:.875rem;letter-spacing:.015em;font-weight:600;color:#526984;display:flex;align-items:center;gap:12px}
+.postbox-sender:after{content:'';border-top:2px dotted #b2c1ca;flex:1}
+.postbox h1{font-size:clamp(42px,4.2vw,62px);text-wrap:balance;line-height:1;margin:14px 0 20px}
+.postbox-lead{font-weight:650;line-height:1.4;text-wrap:pretty}
+.postbox-paragraph{margin-top:.85em;text-wrap:pretty}
+.postbox .primary{margin-top:24px;padding:13px 26px;font-size:1.38rem;box-shadow:0 4px 12px #334c6022}
+.postbox .primary:before{display:none}
+@media(max-width:940px){
+  .postbox{padding:70px 16px max(26px,env(safe-area-inset-bottom))}
+  .postbox-letter{display:flex;flex-direction:column;max-width:620px}
+  .postbox-picture{margin:4px auto -24px;width:min(72vw,330px);transform:rotate(-3deg)}
+  .postbox-body{padding:52px clamp(19px,5vw,36px) 28px}
+  .postbox h1{font-size:clamp(35px,8.7vw,50px);margin:12px 0 16px}
+  .postbox .primary{width:100%}
+}
+@media(orientation:landscape) and (max-width:740px) {
+  .room-balcony .scene-image .marker[href="#finds"]{top:81%;left:min(81%,calc(100% - 102px))}
+  .room-balcony .scene-image .marker[href="#gossip"]{top:65%;left:55%}
+}
+@media(orientation:landscape) and (max-width:550px) {
+  .room-balcony .scene-image .marker[href="#anonymous"]{left:38%;top:30%}
+  .room-balcony .scene-image .marker[href="#press"]{left:73%;top:33%}
+  .room-balcony .scene-image .marker[href="#talks"]{left:34%;top:49%}
+}
