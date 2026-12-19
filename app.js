@@ -156,7 +156,8 @@ function facade(){
    ns('p','','Лена показала проект парковки, Нюшка напомнила про велосипеды. Так Лена, сама того не зная, принесла нашему дому вау-кирпич и целую парковку!'),
    ns('h2','','География секты'),
    ns('p','','А ещё Лена предложила сделать карту. Вы вписали свои города в табличку, и Raspberry собрала всех на одной карте. Вдруг в соседнем доме тоже ищут компанию для прогулки, тренировки или кофе?'),
-   external('Кто рядом со мной? ↗','https://karta-uchastnikov-rj3qb2.rubychicory2048.chatgpt.site/','primary'));
+   external('Кто рядом со мной? ↗','https://karta-uchastnikov-rj3qb2.rubychicory2048.chatgpt.site/','primary'),
+   external('Добавить свой адрес ↗','https://docs.google.com/spreadsheets/d/19IZXy2JP0OvXyN9d6GXTMC2n2h37IhOtvw3GEPeoEMI/edit?usp=sharing','ghost address-link'));
  let timer;
  function toggle(on,pin=on){clearTimeout(timer);egg.classList.toggle('pinned',pin);text.hidden=!on;egg.setAttribute('aria-expanded',String(on))}
  function dismiss(){toggle(false);egg.focus({preventScroll:true})}
